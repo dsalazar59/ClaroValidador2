@@ -1,0 +1,65 @@
+[
+    {
+        "id": "claro-logo",
+        "category": "Gráfico",
+        "name": "Logotipo Claro Oficial",
+        "description": "El logotipo de Claro debe estar visible, sin deformaciones, ubicado preferentemente en la esquina superior derecha o inferior derecha, y respetar el fondo rojo o blanco reglamentario.",
+        "active": true
+    },
+    {
+        "id": "claro-colors",
+        "category": "Gráfico",
+        "name": "Paleta Cromática de Marca",
+        "description": "Uso de los colores oficiales de Claro: Rojo (#EE122B), Negro, Blanco y Gris. Se deben evitar degradados no autorizados en fondos corporativos.",
+        "active": true
+    },
+    {
+        "id": "claro-typography",
+        "category": "Gráfico",
+        "name": "Tipografía Oficial",
+        "description": "El texto del mensaje principal y secundarios debe utilizar la tipografía de marca (Claro Sans u Outfit en su defecto).",
+        "active": true
+    },
+    {
+        "id": "osiptel-identification",
+        "category": "OSIPTEL",
+        "name": "Razón Social e Identificación",
+        "description": "Toda publicidad de Claro debe contener de forma clara y visible la denominación social 'América Móvil Perú S.A.C.' o la marca 'Claro'.",
+        "active": true
+    },
+    {
+        "id": "osiptel-tariffs",
+        "category": "OSIPTEL",
+        "name": "Exhibición Legible de Tarifas",
+        "description": "Los precios de planes prepago, postpago o equipos deben mostrarse de forma legible, detallando si incluye IGV y la moneda nacional (Soles - S/).",
+        "active": true
+    },
+    {
+        "id": "osiptel-conditions",
+        "category": "OSIPTEL",
+        "name": "Restricciones y Cobertura",
+        "description": "Debe indicarse la frase 'Sujeto a cobertura y facilidades técnicas' en las legales y cualquier restricción crítica del plan ofertado.",
+        "active": true
+    },
+    {
+        "id": "indecopi-validity",
+        "category": "INDECOPI",
+        "name": "Vigencia de la Promoción",
+        "description": "Se debe especificar la vigencia exacta de la promoción indicando el día, mes y año de inicio, así como el término, o el stock mínimo disponible (ej: Stock mínimo: 50 unidades).",
+        "active": true
+    },
+    {
+        "id": "indecopi-double-price",
+        "category": "INDECOPI",
+        "name": "Precios en Soles y Dólares",
+        "description": "Si se muestra el precio en dólares americanos ($), obligatoriamente debe mostrarse el precio en Soles (S/) en el mismo tamaño y destaque, además de indicar el tipo de cambio.",
+        "active": true
+    },
+    {
+        "id": "indecopi-clear-terms",
+        "category": "INDECOPI",
+        "name": "Términos y Condiciones Legales",
+        "description": "Los textos legales de discalimers deben tener un tamaño mínimo de letra (generalmente no menor a 3% de la altura total de la pieza) y un contraste que permita su lectura sin dificultad.",
+        "active": true
+    }
+]

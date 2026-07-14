@@ -1,0 +1,5 @@
+COMPENDIO DE NORMAS DE PUBLICIDAD OSIPTEL (PERÚ)
+1. IDENTIFICACIÓN DE OPERADOR: Todo anuncio de servicios móviles o fijos debe identificar al operador como 'América Móvil Perú S.A.C.' o usar claramente la marca comercial registrada 'Claro'.
+2. TRANSPARENCIA EN TARIFAS: Las tarifas de telecomunicaciones deben indicarse en moneda nacional (Soles - S/) e incluir todos los impuestos de ley (IGV). Si se indica una tarifa de promoción, se debe especificar el precio regular posterior.
+3. COBERTURA: Es obligatorio consignar la advertencia 'Servicio sujeto a cobertura y facilidades técnicas' en piezas donde se promocionen altas velocidades (Fibra, 5G) o coberturas específicas.
+4. TEXTOS LEGALES: Los legales vinculados a planes de telefonía e internet móvil deben detallar la cantidad de GB de alta velocidad y la velocidad de degradación si aplica.

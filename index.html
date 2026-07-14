@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Piezas Gráficas - Claro Perú</title>
+    <!-- Import Outfit and Inter fonts from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <div class="login-brand">
+                <img src="claro_logo_white.png" alt="Claro" class="logo-claro-img">
+                <span class="logo-badge">Validator</span>
+            </div>
+            <h2>Ingreso al Sistema</h2>
+            <p class="login-sub">Auditoría gráfica y de cumplimiento normativo</p>
+            
+            <div class="login-error" id="login-error-msg" style="display: none;">
+                Usuario o contraseña incorrectos.
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Correo Electrónico</label>
+                    <input type="email" id="login-email" class="form-input" placeholder="ejemplo@claro.com.pe" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-large" style="margin-top: 8px;">
+                    Iniciar Sesión
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="app-container" id="app-container" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand-container">
+                <div class="brand-logo">
+                    <img src="claro_logo_white.png" alt="Claro" class="logo-claro-img">
+                    <span class="logo-badge">Validator</span>
+                </div>
+            </div>
+            
+            <!-- Analista Menu (Hidden by default) -->
+            <nav class="nav-menu" id="menu-analista" style="display: none;">
+                <button class="nav-item active" id="nav-btn-dashboard" onclick="switchTab('dashboard')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" id="nav-btn-validator" onclick="switchTab('validator')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <span>Validar Pieza</span>
+                </button>
+                <button class="nav-item" id="nav-btn-history" onclick="switchTab('history')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span>Historial</span>
+                </button>
+            </nav>
+
+            <!-- Admin Menu (Hidden by default) -->
+            <nav class="nav-menu" id="menu-admin" style="display: none;">
+                <button class="nav-item active" id="nav-btn-approvals" onclick="switchTab('approvals')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M9 15l2 2 4-4"></path></svg>
+                    <span>Aprobaciones</span>
+                </button>
+                <button class="nav-item" id="nav-btn-checklist" onclick="switchTab('checklist')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="9" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line><line x1="5" y1="6" x2="5.01" y2="6"></line><line x1="5" y1="12" x2="5.01" y2="12"></line><line x1="5" y1="18" x2="5.01" y2="18"></line></svg>
+                    <span>Checklist Interno</span>
+                </button>
+                <button class="nav-item" id="nav-btn-documents" onclick="switchTab('documents')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span>Base de Conocimiento</span>
+                </button>
+                <button class="nav-item" id="nav-btn-settings" onclick="switchTab('settings')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span>Configuración</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item logout-btn" onclick="logout()" style="margin-bottom: 12px; width: 100%;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span>Cerrar Sesión</span>
+                </button>
+                <div class="status-indicator">
+                    <span class="dot online" id="status-dot"></span>
+                    <span id="server-status-text">Servidor: Local (Simulado)</span>
+                </div>
+                <div class="version-text">v1.2 (Flujo de Aprobación)</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="content-header">
+                <h1 id="page-title">Dashboard General</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary btn-icon" onclick="resetApp()" title="Reiniciar Aplicación">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                        <span>Reiniciar</span>
+                    </button>
+                    <div class="user-profile">
+                        <img class="user-avatar" id="user-avatar-img" src="user_avatar.jpg" alt="Perfil">
+                        <div class="user-info">
+                            <span class="user-name" id="user-display-name">Raúl García</span>
+                            <span class="user-role" id="user-display-role">Analista</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TAB CONTAINER -->
+            <div class="tab-container">
+                
+                <!-- ANALYST SECTION 1: DASHBOARD -->
+                <section id="tab-dashboard" class="tab-content active">
+                    <div class="dashboard-layout">
+                        <!-- KPI Row -->
+                        <div class="kpi-grid">
+                            <div class="card kpi-card">
+                                <div class="kpi-icon icon-blue">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="11" y2="17"></line></svg>
+                                </div>
+                                <div class="kpi-content">
+                                    <span class="kpi-value" id="kpi-total-validations">0</span>
+                                    <span class="kpi-label">Auditorías Realizadas</span>
+                                </div>
+                            </div>
+
+                            <div class="card kpi-card">
+                                <div class="kpi-icon icon-red" id="kpi-score-color">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
+                                <div class="kpi-content">
+                                    <span class="kpi-value" id="kpi-average-score">0%</span>
+                                    <span class="kpi-label">Puntaje Promedio</span>
+                                </div>
+                            </div>
+
+                            <div class="card kpi-card">
+                                <div class="kpi-icon icon-green">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                                </div>
+                                <div class="kpi-content">
+                                    <span class="kpi-value" id="kpi-compliance-rate">0%</span>
+                                    <span class="kpi-label">Tasa de Aprobación</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics Charts -->
+                        <div class="stats-grid">
+                            <!-- Distribution of Verdicts -->
+                            <div class="card chart-card">
+                                <h3>Distribución de Resultados</h3>
+                                <p class="chart-desc">Estado final de las piezas gráficas auditadas.</p>
+                                <div class="chart-bar-container">
+                                    <div class="chart-bar-label">
+                                        <span>Piezas Aprobadas</span>
+                                        <strong id="bar-aprobadas-lbl">0 (0%)</strong>
+                                    </div>
+                                    <div class="chart-progress-bg">
+                                        <div class="chart-progress-fill fill-success" id="bar-aprobadas-fill" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                                <div class="chart-bar-container">
+                                    <div class="chart-bar-label">
+                                        <span>Aprobadas con Observación</span>
+                                        <strong id="bar-observadas-lbl">0 (0%)</strong>
+                                    </div>
+                                    <div class="chart-progress-bg">
+                                        <div class="chart-progress-fill fill-warning" id="bar-observadas-fill" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                                <div class="chart-bar-container">
+                                    <div class="chart-bar-label">
+                                        <span>Piezas Rechazadas</span>
+                                        <strong id="bar-rechazadas-lbl">0 (0%)</strong>
+                                    </div>
+                                    <div class="chart-progress-bg">
+                                        <div class="chart-progress-fill fill-danger" id="bar-rechazadas-fill" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Common Infringements -->
+                            <div class="card chart-card">
+                                <h3>Incumplimientos Más Comunes</h3>
+                                <p class="chart-desc">Criterios regulatorios o de marca que fallan frecuentemente.</p>
+                                <div class="infringements-list" id="infringements-list-container">
+                                    <!-- Dynamic list injected by JS -->
+                                    <div style="color: var(--text-muted); font-size: 13px; text-align: center; padding-top: 30px;">
+                                        Sin datos de auditoría suficientes.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick actions -->
+                        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+                            <button class="btn btn-primary" onclick="switchTab('validator')">Nueva Validación</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ANALYST SECTION 2: VALIDATOR -->
+                <section id="tab-validator" class="tab-content">
+                    <div class="validator-layout">
+                        <!-- Left Panel: Input & Controls -->
+                        <div class="panel-left">
+                            <div class="card drag-drop-card" id="drop-zone" onclick="triggerFileInput(event)">
+                                <input type="file" id="file-input" accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
+                                
+                                <div class="drag-drop-content" id="drag-drop-content">
+                                    <div class="upload-icon-wrapper">
+                                        <svg class="upload-icon" viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path><polyline points="16 16 12 12 8 16"></polyline></svg>
+                                    </div>
+                                    <h3>Haz clic o arrastra tu pieza aquí</h3>
+                                    <p>Formatos permitidos: PNG, JPG, JPEG, WEBP</p>
+                                    <button class="btn btn-secondary" style="pointer-events: none;">Examinar Archivo</button>
+                                </div>
+
+                                <div class="image-preview-container" id="image-preview-container" style="display: none;" onclick="event.stopPropagation();">
+                                    <img id="image-preview" src="" alt="Previsualización de la pieza gráfica">
+                                    <div class="scan-overlay" id="scan-overlay"></div>
+                                    <button class="btn-remove-image" onclick="clearSelectedImage(event)" title="Quitar Imagen">✕</button>
+                                </div>
+                            </div>
+
+                            <div class="validation-controls">
+                                <button class="btn btn-primary btn-large btn-block" id="btn-validate" onclick="startValidation()" disabled>
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                    <span>Iniciar Validación de Pieza</span>
+                                </button>
+                            </div>
+
+                            <!-- Processing Logs -->
+                            <div class="card status-card" id="status-card" style="display: none;">
+                                <h4>Procesando Imagen con IA</h4>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" id="progress-fill"></div>
+                                </div>
+                                <ul class="process-steps" id="process-steps">
+                                    <li class="step" id="step-upload"><span class="step-icon"></span> Carga de imagen completada</li>
+                                    <li class="step" id="step-ocr"><span class="step-icon"></span> Extracción de textos (OCR)</li>
+                                    <li class="step" id="step-graphic"><span class="step-icon"></span> Comprobación de identidad de marca Claro</li>
+                                    <li class="step" id="step-osiptel"><span class="step-icon"></span> Validación de normativas OSIPTEL</li>
+                                    <li class="step" id="step-indecopi"><span class="step-icon"></span> Validación de normativas INDECOPI</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Results -->
+                        <div class="panel-right">
+                            <!-- Placeholder when no validation run -->
+                            <div class="empty-results" id="empty-results">
+                                <div class="empty-results-icon">
+                                    <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="11" y2="17"></line></svg>
+                                </div>
+                                <h3>Resultados de la Validación</h3>
+                                <p>Sube una pieza publicitaria o carga la de muestra e inicia la validación para obtener el reporte normativo y gráfico detallado.</p>
+                            </div>
+
+                            <!-- Active Validation Report -->
+                            <div class="validation-report" id="validation-report" style="display: none;">
+                                <div class="report-header">
+                                    <div class="score-widget">
+                                        <svg class="score-ring" viewBox="0 0 36 36">
+                                            <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                            <path class="ring-fill" id="ring-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                        </svg>
+                                        <div class="score-text">
+                                            <span class="score-number" id="score-val">0</span>
+                                            <span class="score-label">Puntaje</span>
+                                        </div>
+                                    </div>
+                                    <div class="report-summary">
+                                        <div class="summary-title" id="report-verdict">Pieza con Observaciones</div>
+                                        <div class="summary-meta" id="report-meta">Evaluado el 14 de Julio, 2026</div>
+                                        <div class="badges-row">
+                                            <div class="badge-pill badge-passed">
+                                                <span class="badge-num" id="badge-passed-count">0</span> Cumple
+                                            </div>
+                                            <div class="badge-pill badge-warning">
+                                                <span class="badge-num" id="badge-warning-count">0</span> Advertencia
+                                            </div>
+                                            <div class="badge-pill badge-failed">
+                                                <span class="badge-num" id="badge-failed-count">0</span> No Cumple
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- MANUAL APPROVAL INTERACTION FOR ANALYST -->
+                                <div class="manual-approval-box" id="manual-approval-request-box" style="display: none;">
+                                    <div class="approval-box-header">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                        <strong>¿Deseas solicitar aprobación manual?</strong>
+                                    </div>
+                                    <p>Si consideras que las observaciones de la IA no aplican en este caso concreto, puedes enviar un argumento explicativo para que el Administrador apruebe esta pieza.</p>
+                                    <textarea id="analyst-argument-input" class="form-textarea" rows="3" placeholder="Argumenta aquí por qué esta pieza está bien y los comentarios del validador no aplican (ej: 'El logotipo está sobre fondo blanco porque es la variante autorizada para el banner digital X')."></textarea>
+                                    <button class="btn btn-primary" onclick="submitForManualApproval()" style="margin-top: 8px; width: 100%;">Solicitar Aprobación Manual</button>
+                                </div>
+
+                                <div class="manual-approval-status" id="manual-approval-status-box" style="display: none;">
+                                    <div class="status-box-header">
+                                        <span class="dot warning-pulse" id="status-pulse-dot"></span>
+                                        <strong id="manual-approval-status-title">Esperando aprobación manual</strong>
+                                    </div>
+                                    <p id="manual-approval-status-desc">Tu argumento enviado al Administrador: "..."</p>
+                                    <div class="admin-comments-box" id="admin-comments-box" style="display: none;">
+                                        <strong>Comentarios del Administrador:</strong>
+                                        <p id="admin-comments-text">...</p>
+                                    </div>
+                                </div>
+
+                                <div class="report-filters">
+                                    <button class="filter-btn active" id="filter-btn-all" onclick="filterResults('all')">Todos</button>
+                                    <button class="filter-btn" id="filter-btn-failed" onclick="filterResults('failed')">Incumplimientos</button>
+                                    <button class="filter-btn" id="filter-btn-warning" onclick="filterResults('warning')">Advertencias</button>
+                                    <button class="filter-btn" id="filter-btn-passed" onclick="filterResults('passed')">Aprobados</button>
+                                </div>
+
+                                <div class="results-list" id="results-list">
+                                    <!-- Results item injected by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ANALYST SECTION 3: VALIDATION HISTORY -->
+                <section id="tab-history" class="tab-content">
+                    <div class="card admin-card">
+                        <div class="admin-header">
+                            <div>
+                                <h2>Historial de Validaciones de Piezas</h2>
+                                <p class="sub">Auditorías pasadas ejecutadas en este dispositivo.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table" id="history-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 20%">Fecha</th>
+                                        <th style="width: 30%">Archivo / Imagen</th>
+                                        <th style="width: 15%; text-align: center;">Puntaje</th>
+                                        <th style="width: 20%">Veredicto</th>
+                                        <th style="width: 15%; text-align: center;">Detalle</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-table-body">
+                                    <!-- Dynamic rows loaded from JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ADMIN SECTION 1: CHECKLIST MANAGER -->
+                <section id="tab-checklist" class="tab-content">
+                    <div class="card admin-card">
+                        <div class="admin-header">
+                            <div>
+                                <h2>Configuración de Criterios del Checklist</h2>
+                                <p class="sub">Define las reglas que la Inteligencia Artificial debe revisar al evaluar la pieza publicitaria.</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="openAddCriteriaModal()">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                <span>Agregar Criterio</span>
+                            </button>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table" id="checklist-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%">Categoría</th>
+                                        <th style="width: 25%">Nombre de Regla</th>
+                                        <th style="width: 40%">Instrucción de Validación</th>
+                                        <th style="width: 10%; text-align: center;">Estado</th>
+                                        <th style="width: 10%; text-align: center;">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="checklist-table-body">
+                                    <!-- Dynamic rows loaded from JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ADMIN SECTION 2: KNOWLEDGE BASE -->
+                <section id="tab-documents" class="tab-content">
+                    <div class="knowledge-layout">
+                        <!-- Document List -->
+                        <div class="knowledge-sidebar">
+                            <div class="card sidebar-card">
+                                <div class="admin-header-small">
+                                    <h3>Base de Conocimientos</h3>
+                                    <button class="btn-icon-small" onclick="createNewDocument()" title="Nuevo Documento">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    </button>
+                                </div>
+                                <div class="doc-list" id="doc-list-container">
+                                    <!-- Injected document buttons -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Editor -->
+                        <div class="knowledge-editor">
+                            <div class="card editor-card">
+                                <div class="editor-header">
+                                    <div class="editor-title-container">
+                                        <input type="text" id="doc-title" class="doc-title-input" value="osiptel_regulations.txt">
+                                        <span class="doc-meta" id="doc-meta-info">Guardado en data/documents/</span>
+                                    </div>
+                                    <div class="editor-actions">
+                                        <button class="btn btn-secondary" onclick="deleteCurrentDocument()" id="btn-delete-doc">Eliminar</button>
+                                        <button class="btn btn-primary" onclick="saveCurrentDocument()">Guardar Cambios</button>
+                                    </div>
+                                </div>
+                                <div class="editor-body">
+                                    <textarea id="doc-editor" placeholder="Escribe el contenido del documento normativo aquí. Este texto servirá como base de conocimiento o contexto para la IA en el análisis..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ADMIN SECTION 3: MANUAL APPROVALS BOARD -->
+                <section id="tab-approvals" class="tab-content">
+                    <div class="card admin-card">
+                        <div class="admin-header">
+                            <div>
+                                <h2>Solicitudes de Aprobación Manual</h2>
+                                <p class="sub">Evalúa las justificaciones de los analistas sobre las observaciones emitidas por la IA.</p>
+                            </div>
+                            <button class="btn btn-secondary" onclick="loadApprovalsTab()">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                                <span>Actualizar</span>
+                            </button>
+                        </div>
+
+                        <div class="approvals-list" id="approvals-board-container">
+                            <!-- Injected requests cards -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ADMIN SECTION 4: CONFIGURATION -->
+                <section id="tab-settings" class="tab-content">
+                    <div class="settings-layout">
+                        <div class="card settings-card">
+                            <h2>Configuración de la API y Modelos</h2>
+                            <p class="sub">Ajusta los parámetros del motor de validación basado en modelos fundacionales de lenguaje.</p>
+                            
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="setting-mode">Modo de Operación</label>
+                                    <select class="form-select" id="setting-mode" onchange="toggleSettingsMode()">
+                                        <option value="demo">Demo Interactiva (Lógica Simulada con cambios en vivo)</option>
+                                        <option value="api">Conexión API Directa (Llamada real al modelo de visión)</option>
+                                    </select>
+                                    <p class="form-help">El modo Demo simula la respuesta de la IA en base a tus reglas del checklist. El modo API hace una consulta de visión real.</p>
+                                </div>
+
+                                <div class="api-fields" id="api-fields-container" style="display: none;">
+                                    <div class="form-group">
+                                        <label class="form-label" for="setting-provider">Proveedor del Modelo</label>
+                                        <select class="form-select" id="setting-provider" onchange="toggleApiProvider()">
+                                            <option value="gemini">Google Gen AI (Gemini)</option>
+                                            <option value="openai">OpenAI (GPT-4o)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="setting-apikey">API Key</label>
+                                        <input type="password" id="setting-apikey" class="form-input" placeholder="Introduce tu clave API aquí...">
+                                        <p class="form-help">Tu clave se guarda únicamente de forma local en tu navegador para realizar las llamadas.</p>
+                                    </div>
+
+                                    <div class="form-group" id="gemini-model-group">
+                                        <label class="form-label" for="setting-gemini-model">Modelo Gemini</label>
+                                        <select class="form-select" id="setting-gemini-model">
+                                            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recomendado - Veloz y preciso)</option>
+                                            <option value="gemini-1.5-flash">Gemini 1.5 Flash (Estándar)</option>
+                                            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Máximo detalle)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group" id="openai-model-group" style="display: none;">
+                                        <label class="form-label" for="setting-openai-model">Modelo OpenAI</label>
+                                        <select class="form-select" id="setting-openai-model">
+                                            <option value="gpt-4o">GPT-4o (Completo)</option>
+                                            <option value="gpt-4o-mini">GPT-4o Mini (Económico)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="setting-custom-prompt">Instrucción del Sistema (System Prompt)</label>
+                                    <textarea id="setting-custom-prompt" class="form-textarea" rows="6" placeholder="Escribe el prompt base del sistema..."></textarea>
+                                    <p class="form-help">Instrucciones de comportamiento global de la IA. Por defecto incluirá el checklist activo y la base de conocimiento cargada.</p>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button class="btn btn-primary" onclick="saveSettings()">Guardar Configuración</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card info-card">
+                            <h3>Servidor Local y Persistencia</h3>
+                            <p>El sistema cuenta con un backend ligero en Python que lee y escribe los cambios directamente en el disco de tu computadora en tiempo real.</p>
+                            <div class="code-block-info">
+                                <strong>Directorio de datos:</strong><br>
+                                <code>backend/data/checklist.json</code><br>
+                                <code>backend/data/documents/*.txt</code>
+                            </div>
+                            <p>Si el servidor Python no está corriendo, la aplicación operará con un almacenamiento de respaldo (localStorage) en el navegador para no interrumpir tu experiencia de demo.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL FOR ADD/EDIT CRITERIA -->
+    <div class="modal-overlay" id="criteria-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Agregar Criterio de Validación</h3>
+                <button class="btn-close-modal" onclick="closeCriteriaModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="modal-criteria-id">
+                <div class="form-group">
+                    <label class="form-label" for="modal-criteria-category">Categoría</label>
+                    <select class="form-select" id="modal-criteria-category">
+                        <option value="Gráfico">Diseño Gráfico</option>
+                        <option value="OSIPTEL">OSIPTEL</option>
+                        <option value="INDECOPI">INDECOPI</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="modal-criteria-name">Nombre del Criterio</label>
+                    <input type="text" id="modal-criteria-name" class="form-input" placeholder="Ej: Visibilidad de Vigencia">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="modal-criteria-desc">Instrucciones detalladas de revisión</label>
+                    <textarea id="modal-criteria-desc" class="form-textarea" rows="4" placeholder="Describe qué debe buscar y validar la Inteligencia Artificial en la imagen. Ej: La imagen debe incluir claramente la vigencia de la promoción con la fecha de inicio y término..."></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="modal-criteria-active" checked>
+                    <label for="modal-criteria-active">Criterio Activo (incluido en las validaciones)</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCriteriaModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="saveCriteria()">Guardar Criterio</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

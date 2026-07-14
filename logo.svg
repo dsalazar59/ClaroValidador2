@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90" width="100%" height="100%">
+  <!-- Import Outfit Font inside the SVG to guarantee correct rendering -->
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@800&amp;display=swap');
+      .logo-text {
+        font-family: 'Outfit', 'Inter', sans-serif;
+        font-weight: 800;
+        font-size: 60px;
+        fill: #EE122B;
+        letter-spacing: -3px;
+      }
+    </style>
+  </defs>
+  <text x="10" y="68" class="logo-text">Clar</text>
+  <!-- O circle -->
+  <circle cx="140" cy="52" r="20" stroke="#EE122B" stroke-width="11" fill="none" />
+  <!-- Ray 1: Vertical (0 deg) -->
+  <rect x="135" y="4" width="10" height="15" fill="#EE122B" rx="2.5" />
+  <!-- Ray 2: Diagonal (45 deg) -->
+  <rect x="135" y="4" width="10" height="15" fill="#EE122B" rx="2.5" transform="rotate(45, 140, 52)" />
+  <!-- Ray 3: Horizontal (90 deg) -->
+  <rect x="135" y="4" width="10" height="15" fill="#EE122B" rx="2.5" transform="rotate(90, 140, 52)" />
+</svg>

@@ -1,0 +1,9 @@
+DIRECTRICES DE MARCA CLARO PERÚ
+1. LOGOTIPO: El logo de Claro consta de la palabra 'Claro' en tipografía propietaria con una esfera roja de fondo o la tipografía en color rojo sobre fondo blanco.
+2. ESPACIO DE RESPETO: El logotipo debe mantener un área libre a su alrededor de al menos el 50% de su altura. No se permite invadir esta área con textos u otros logos.
+3. PALETA DE COLORES: 
+   - Rojo Claro: Pantone 485 C (#EE122B)
+   - Negro: #1D1D1D
+   - Blanco: #FFFFFF
+   - Gris Claro: #F4F4F4
+4. TIPOGRAFÍA: Claro Sans es la fuente institucional. En su defecto para medios digitales de baja resolución se puede usar Outfit o Arial. Está prohibido el uso de tipografías decorativas o góticas para textos normativos.

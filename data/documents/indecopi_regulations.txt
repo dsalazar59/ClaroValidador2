@@ -1,0 +1,7 @@
+NORMAS DE PROTECCIÓN AL CONSUMIDOR Y COMPETENCIA DESLEAL (INDECOPI PERÚ)
+1. PUBLICIDAD DE PROMOCIONES: Todo anuncio que publicite una promoción de ventas debe indicar de forma clara y destacada:
+   - Su vigencia (fecha de inicio y fecha de fin, ej: 'Válido del 01/07/2026 al 31/07/2026').
+   - El stock de productos disponibles si es limitado (ej: 'Stock mínimo: 10 unidades').
+2. PRECIOS VINCULANTES: El precio publicitado debe ser el precio final. Está prohibido anunciar un precio que no incluya cargos obligatorios.
+3. DOBLE MONEDA: De conformidad con el Código de Protección al Consumidor, si los precios se expresan en moneda extranjera (dólares), deben mostrarse también en moneda nacional (soles), con iguales caracteres, tamaño y relevancia.
+4. TEXTOS DE PIE DE PÁGINA (LEGALES): El tamaño de la letra de los textos legales no debe dificultar la lectura. INDECOPI sanciona la 'letra chica' ilegible. El contraste debe ser alto (ej: letras blancas sobre fondo gris oscuro, no gris claro sobre blanco).

@@ -1,0 +1,8 @@
+{
+    "mode": "demo",
+    "provider": "gemini",
+    "apiKey": "",
+    "geminiModel": "gemini-2.5-flash",
+    "openaiModel": "gpt-4o",
+    "systemPrompt": "Eres un experto auditor de piezas gráficas publicitarias para la empresa Claro Perú.\nTu tarea es validar la imagen publicitaria subida contra el checklist interno de pautas gráficas y normativas legales (OSIPTEL e INDECOPI).\n\nAnaliza rigurosamente la imagen y los textos contenidos en ella. Debes responder estrictamente en formato JSON utilizando el esquema indicado."
+}
